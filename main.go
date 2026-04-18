@@ -4,20 +4,12 @@ import (
 	"jobboard/database"
 	"jobboard/handlers"
 	"jobboard/middleware"
-	"jobboard/models"
 
 	"github.com/gin-gonic/gin"
 )
 
 func main() {
 	database.Connect()
-
-	database.DB.AutoMigrate(
-		&models.User{},
-		&models.Company{},
-		&models.Category{},
-		&models.Job{},
-	)
 
 	r := gin.Default()
 
