@@ -1,4 +1,4 @@
-DB_URL=postgres://postgres:username@localhost:5432/job_board?sslmode=disable
+DB_URL=postgres://postgres:postgres@localhost:5432/job_board?sslmode=disable
 
 migrate-up:
 	migrate -path migrations -database "$(DB_URL)" up
@@ -17,3 +17,13 @@ migrate-force:
 
 migrate-create:
 	migrate create -ext sql -dir migrations -seq $(name)
+
+# Docker commands
+docker-up:
+	docker-compose up --build
+
+docker-down:
+	docker-compose down
+
+docker-logs:
+	docker-compose logs -f app
